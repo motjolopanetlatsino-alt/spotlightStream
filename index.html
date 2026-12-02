@@ -1,0 +1,854 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>StreamFlix | Movies, TV Shows & Entertainment</title>
+
+<meta name="description" content="Discover trending movies, popular TV shows, entertainment, documentaries and cinematic previews on StreamFlix.">
+
+<meta name="keywords" content="StreamFlix, movies, TV shows, streaming, entertainment, trending movies, series, video streaming">
+
+<meta name="author" content="Spotlight (Khanare)">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#090d20">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="StreamFlix | Watch More. Feel More.">
+<meta property="og:description" content="Explore movies, TV shows, trending entertainment and cinematic previews.">
+<meta property="og:image" content="assets/hero.jpg">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="StreamFlix">
+<meta name="twitter:description" content="Watch More. Feel More.">
+<meta name="twitter:image" content="assets/hero.jpg">
+
+<link rel="icon" href="assets/favicon.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<link rel="stylesheet" href="css/style.css">
+
+<!-- WhatsApp floating button styles -->
+<style>
+
+.whatsapp-float {
+    position: fixed;
+    right: 22px;
+    bottom: 24px;
+    z-index: 99999;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px 18px;
+    border-radius: 50px;
+
+    background: #25D366;
+    color: #fff !important;
+
+    text-decoration: none !important;
+
+    box-shadow: 0 6px 25px rgba(0,0,0,.35);
+
+    font-weight: 700;
+    transition: .3s ease;
+}
+
+.whatsapp-float:hover {
+    background: #128C7E;
+    color: #fff !important;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(37,211,102,.35);
+}
+
+.whatsapp-float i {
+    font-size: 28px;
+}
+
+.whatsapp-float .wa-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.whatsapp-float small {
+    font-size: 11px;
+    opacity: .9;
+    font-weight: 400;
+}
+
+.whatsapp-footer {
+    color: #25D366 !important;
+    font-size: 23px;
+    margin-right: 12px;
+    transition: .2s;
+}
+
+.whatsapp-footer:hover {
+    color: #fff !important;
+    transform: scale(1.15);
+}
+
+@media(max-width:576px) {
+
+    .whatsapp-float {
+        right: 15px;
+        bottom: 15px;
+        padding: 13px;
+        width: 56px;
+        height: 56px;
+        justify-content: center;
+    }
+
+    .whatsapp-float .wa-text {
+        display: none;
+    }
+
+    .whatsapp-float i {
+        font-size: 29px;
+    }
+
+}
+
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "StreamFlix",
+  "description": "Movies, television, entertainment and streaming previews.",
+  "inLanguage": "en"
+}
+</script>
+
+</head>
+
+<body>
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header class="topbar" id="siteHeader">
+
+    <div class="brand">
+
+        <span class="brand-icon">
+            <i class="fa-solid fa-play"></i>
+        </span>
+
+        <div>
+            <b>Stream<span>Flix</span></b>
+            <small>Watch More. Feel More.</small>
+        </div>
+
+    </div>
+
+    <nav class="navlinks" aria-label="Main navigation">
+
+        <a class="active" href="#home">Home</a>
+
+        <a href="#movies">
+            Movies <i class="fa-solid fa-chevron-down"></i>
+        </a>
+
+        <a href="#shows">
+            TV Shows <i class="fa-solid fa-chevron-down"></i>
+        </a>
+
+        <a href="#live">Live TV</a>
+
+        <a href="#my-list">My List</a>
+
+    </nav>
+
+    <div class="navright">
+
+        <button id="searchToggle"
+                class="iconbutton"
+                aria-label="Open search">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+        </button>
+
+        <button class="iconbutton"
+                aria-label="Notifications">
+
+            <i class="fa-regular fa-bell"></i>
+            <span class="notif">2</span>
+
+        </button>
+
+        <button class="avatar"
+                aria-label="User profile">
+
+            <i class="fa-solid fa-user"></i>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- =========================
+     SEARCH
+========================= -->
+
+<div id="searchBar" class="searchbar">
+
+    <input
+        id="searchInput"
+        type="search"
+        placeholder="Search movies, shows, genres..."
+        aria-label="Search catalog">
+
+    <button id="searchClose"
+            class="iconbutton"
+            aria-label="Close search">
+
+        <i class="fa-solid fa-xmark"></i>
+
+    </button>
+
+</div>
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main id="home" class="container-fluid main-wrap">
+
+
+    <!-- HERO -->
+
+    <section class="hero"
+             id="hero"
+             aria-label="Featured entertainment">
+
+        <div class="hero-art"></div>
+
+        <div class="hero-gradient"></div>
+
+        <div class="hero-content">
+
+            <div class="kicker" id="heroKicker">
+                ACTION · ADVENTURE · DRAMA
+            </div>
+
+            <h1 id="heroTitle">
+                The Last<br>Expedition
+            </h1>
+
+            <p id="heroDescription">
+                A team's final mission to uncover
+                a lost world beyond the mountains.
+            </p>
+
+            <div class="hero-cta">
+
+                <button id="heroPlay" class="btn-play">
+                    <i class="fa-solid fa-play"></i>
+                    Watch Now
+                </button>
+
+                <button id="heroInfo" class="btn-info">
+                    <i class="fa-solid fa-circle-info"></i>
+                    More Info
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="slider-dots" id="dots"></div>
+
+    </section>
+
+
+    <!-- CATEGORIES -->
+
+    <section class="category-row"
+             aria-label="Entertainment categories">
+
+        <button class="category c-movies active" data-cat="Movies">
+            <i class="fa-solid fa-clapperboard"></i>
+            <span>Movies</span>
+        </button>
+
+        <button class="category c-tv" data-cat="TV Shows">
+            <i class="fa-solid fa-tv"></i>
+            <span>TV Shows</span>
+        </button>
+
+        <button class="category c-live" data-cat="Live TV">
+            <i class="fa-solid fa-tower-broadcast"></i>
+            <span>Live TV</span>
+        </button>
+
+        <button class="category c-sports" data-cat="Sports">
+            <i class="fa-solid fa-trophy"></i>
+            <span>Sports</span>
+        </button>
+
+        <button class="category c-comedy" data-cat="Comedy">
+            <i class="fa-solid fa-face-grin"></i>
+            <span>Comedy</span>
+        </button>
+
+        <button class="category c-kids" data-cat="Kids">
+            <i class="fa-solid fa-rocket"></i>
+            <span>Kids</span>
+        </button>
+
+        <button class="category c-music" data-cat="Music">
+            <i class="fa-solid fa-music"></i>
+            <span>Music</span>
+        </button>
+
+    </section>
+
+
+    <!-- TRENDING -->
+
+    <section class="shelf" id="trending">
+
+        <div class="shelf-heading">
+
+            <h2>Trending Now</h2>
+
+            <button class="viewall" data-shelf="trending">
+                View All
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </div>
+
+        <div class="poster-grid" id="trendingGrid"></div>
+
+    </section>
+
+
+    <!-- MOVIES -->
+
+    <section class="shelf" id="movies">
+
+        <div class="shelf-heading">
+
+            <h2>Popular Movies</h2>
+
+            <button class="viewall" data-shelf="popular">
+                View All
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </div>
+
+        <div class="poster-grid" id="popularGrid"></div>
+
+    </section>
+
+
+    <!-- SERIES -->
+
+    <section class="shelf" id="shows">
+
+        <div class="shelf-heading">
+
+            <h2>Popular TV Shows</h2>
+
+            <button class="viewall" data-shelf="series">
+                View All
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </div>
+
+        <div class="poster-grid" id="seriesGrid"></div>
+
+    </section>
+
+
+    <!-- LIVE TV -->
+
+    <section class="shelf" id="live">
+
+        <div class="shelf-heading">
+
+            <h2>
+                <i class="fa-solid fa-tower-broadcast"></i>
+                Live Entertainment
+            </h2>
+
+            <span class="live-badge">
+                <span class="live-dot"></span>
+                LIVE
+            </span>
+
+        </div>
+
+        <div class="live-placeholder">
+
+            <i class="fa-solid fa-tv"></i>
+
+            <h3>Live TV</h3>
+
+            <p>
+                Live channels and broadcasts will appear here
+                when streaming sources are connected.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MY LIST -->
+
+    <section class="shelf" id="my-list">
+
+        <div class="shelf-heading">
+
+            <h2>
+                <i class="fa-solid fa-bookmark"></i>
+                My List
+            </h2>
+
+        </div>
+
+        <div class="poster-grid" id="myListGrid"></div>
+
+    </section>
+
+
+    <!-- BENEFITS -->
+
+    <section class="benefits"
+             aria-label="Streaming features">
+
+        <div>
+            <i class="fa-solid fa-display"></i>
+            <b>Watch Anywhere</b>
+            <small>On any device</small>
+        </div>
+
+        <div>
+            <i class="fa-solid fa-tv"></i>
+            <b>HD Streaming</b>
+            <small>High quality viewing</small>
+        </div>
+
+        <div>
+            <i class="fa-solid fa-download"></i>
+            <b>Download & Watch</b>
+            <small>Watch offline</small>
+        </div>
+
+        <div>
+            <i class="fa-solid fa-users"></i>
+            <b>Multiple Profiles</b>
+            <small>For the whole family</small>
+        </div>
+
+    </section>
+
+
+    <!-- PROMO -->
+
+    <section class="promo">
+
+        <div class="promo-left">
+            <i class="fa-solid fa-film"></i>
+            <i class="fa-solid fa-ticket"></i>
+        </div>
+
+        <div class="promo-copy">
+
+            <h2>Enjoy Endless Entertainment</h2>
+
+            <p>Movies, Series, Live TV and More...</p>
+
+            <button id="promoPlay" class="btn-play">
+                Start Watching
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </div>
+
+        <div class="promo-right">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-clapperboard"></i>
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer class="footer">
+
+    <div class="footer-main">
+
+
+        <!-- BRAND -->
+
+        <div class="footer-brand">
+
+            <div class="brand">
+
+                <span class="brand-icon">
+                    <i class="fa-solid fa-play"></i>
+                </span>
+
+                <div>
+                    <b>Stream<span>Flix</span></b>
+                    <small>Watch More. Feel More.</small>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUICK LINKS -->
+
+        <div class="footcol">
+
+            <h4>Quick Links</h4>
+
+            <a href="#home">Home</a>
+            <a href="#movies">Movies</a>
+            <a href="#shows">TV Shows</a>
+            <a href="#live">Live TV</a>
+            <a href="#my-list">My List</a>
+
+        </div>
+
+
+        <!-- SUPPORT -->
+
+        <div class="footcol">
+
+            <h4>Help & Support</h4>
+
+            <a href="#contact">Contact Us</a>
+            <a href="#faq">FAQ</a>
+            <a href="#support">Report a Problem</a>
+            <a href="#about">About Us</a>
+
+        </div>
+
+
+        <!-- POLICIES -->
+
+        <div class="footcol">
+
+            <h4>Policies</h4>
+
+            <a href="#privacy">Privacy Policy</a>
+            <a href="#terms">Terms of Service</a>
+            <a href="#cookies">Cookie Policy</a>
+            <a href="#refund">Refund Policy</a>
+
+        </div>
+
+
+        <!-- SOCIAL -->
+
+        <div class="footcol social">
+
+            <h4>Stay Connected</h4>
+
+            <a href="#youtube" aria-label="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+            </a>
+
+            <a href="#facebook" aria-label="Facebook">
+                <i class="fa-brands fa-facebook"></i>
+            </a>
+
+            <a href="#x" aria-label="X">
+                <i class="fa-brands fa-x-twitter"></i>
+            </a>
+
+            <a href="#instagram" aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+
+            <!-- WHATSAPP FOOTER LINK -->
+
+            <a
+                id="footerWhatsApp"
+                href="#"
+                class="whatsapp-footer"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Contact StreamFlix on WhatsApp">
+
+                <i class="fa-brands fa-whatsapp"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER BOTTOM -->
+
+    <div class="footer-bottom">
+
+        <span>
+
+            © <span id="year"></span>
+            StreamFlix. All rights reserved.
+
+            <br>
+
+            Created by Spotlight (Khanare)
+
+        </span>
+
+        <span>
+            Your Entertainment, Our Priority
+        </span>
+
+    </div>
+
+</footer>
+
+
+<!-- =========================
+     FLOATING WHATSAPP BUTTON
+========================= -->
+
+<a
+    id="whatsappButton"
+    class="whatsapp-float"
+    href="#"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with StreamFlix on WhatsApp">
+
+    <i class="fa-brands fa-whatsapp"></i>
+
+    <span class="wa-text">
+
+        <span>Chat With Us</span>
+
+        <small>WhatsApp Support</small>
+
+    </span>
+
+</a>
+
+
+<!-- =========================
+     VIDEO PLAYER
+========================= -->
+
+<div class="player-modal"
+     id="playerModal"
+     aria-hidden="true">
+
+    <div class="player-box">
+
+        <button class="player-close"
+                id="playerClose"
+                aria-label="Close player">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+        <video id="videoPlayer"
+               controls
+               playsinline
+               preload="metadata"
+               poster="assets/hero.jpg">
+
+            <source src="assets/demo-preview.mp4"
+                    type="video/mp4">
+
+            Your browser does not support video playback.
+
+        </video>
+
+        <div class="player-title" id="playerTitle">
+            StreamFlix Preview
+        </div>
+
+        <p class="player-note">
+            Local demo preview clip. Replace with licensed video sources for full titles.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     DETAILS MODAL
+========================= -->
+
+<div class="detail-modal"
+     id="detailModal"
+     aria-hidden="true">
+
+    <div class="detail-box">
+
+        <button class="detail-close"
+                id="detailClose"
+                aria-label="Close movie details">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+        <img id="detailImg"
+             src="assets/posters/warrior.jpg"
+             alt="Movie artwork">
+
+        <div class="detail-text">
+
+            <span id="detailGenre"></span>
+
+            <h2 id="detailTitle"></h2>
+
+            <p id="detailDesc"></p>
+
+            <button id="detailPlay" class="btn-play">
+                <i class="fa-solid fa-play"></i>
+                Play Preview
+            </button>
+
+            <button id="detailAdd" class="btn-info">
+                <i class="fa-solid fa-plus"></i>
+                My List
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     WHATSAPP CONFIGURATION
+========================= -->
+
+<script>
+
+/*
+========================================
+STREAMFLIX WHATSAPP SETTINGS
+========================================
+
+Replace the number below with your WhatsApp
+number in international format.
+
+Lesotho example:
+266XXXXXXXX
+
+Do not include:
++
+spaces
+brackets
+hyphens
+
+Example format:
+26650123456
+*/
+
+const STREAMFLIX_WHATSAPP_NUMBER = "26658174686";
+
+const STREAMFLIX_WHATSAPP_MESSAGE =
+    "Hello StreamFlix! I would like to enquire about your entertainment platform.";
+
+
+/*
+========================================
+CREATE WHATSAPP LINK
+========================================
+*/
+
+function createStreamFlixWhatsAppLink(message) {
+
+    const phone = STREAMFLIX_WHATSAPP_NUMBER.replace(/\D/g, "");
+
+    const encodedMessage = encodeURIComponent(message);
+
+    return `https://wa.me/${phone}?text=${encodedMessage}`;
+
+}
+
+
+/*
+========================================
+CONNECT WHATSAPP BUTTONS
+========================================
+*/
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const floatingWhatsApp =
+        document.getElementById("whatsappButton");
+
+    const footerWhatsApp =
+        document.getElementById("footerWhatsApp");
+
+
+    const whatsappLink =
+        createStreamFlixWhatsAppLink(
+            STREAMFLIX_WHATSAPP_MESSAGE
+        );
+
+
+    if (floatingWhatsApp) {
+
+        floatingWhatsApp.href = whatsappLink;
+
+    }
+
+
+    if (footerWhatsApp) {
+
+        footerWhatsApp.href = whatsappLink;
+
+    }
+
+});
+
+</script>
+
+
+<!-- =========================
+     MAIN WEBSITE SCRIPTS
+========================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
